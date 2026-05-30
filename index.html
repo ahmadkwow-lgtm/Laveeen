@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Laveenn</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cormorant Garamond',serif;background:#000;color:white;overflow-x:hidden;}
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.75)),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1600&q=80');background-size:cover;background-position:center;}
+h1{font-size:5rem;letter-spacing:5px;color:#f8d57e;text-shadow:0 0 30px rgba(248,213,126,.7);}
+.subtitle{font-size:1.6rem;margin-top:20px;}
+.btn{margin-top:40px;padding:15px 40px;border:1px solid #f8d57e;background:transparent;color:#f8d57e;font-size:1.1rem;cursor:pointer;}
+.section{padding:120px 15%;text-align:center;}
+.title{font-size:3rem;color:#f8d57e;margin-bottom:30px;}
+.message{font-size:1.5rem;line-height:1.9;max-width:900px;margin:auto;}
+.countdown{font-size:2.2rem;margin-top:40px;color:#f8d57e;}
+.heart{position:fixed;top:-20px;color:#f8d57e;animation:fall linear forwards;pointer-events:none;}
+@keyframes fall{to{transform:translateY(110vh);opacity:0;}}
+</style>
+</head>
+<body>
+<section class="hero">
+<h1>LAVEENN</h1>
+<p class="subtitle">Happy Birthday to the most beautiful soul.</p>
+<button class="btn" onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">Open My Heart</button>
+</section>
+
+<section class="section">
+<h2 class="title">A Special Day</h2>
+<div id="countdown" class="countdown"></div>
+</section>
+
+<section id="letter" class="section">
+<h2 class="title">A Letter For You</h2>
+<p class="message">
+Happy Birthday, Laveenn.<br><br>
+There are people we meet and forget, and there are people who leave a mark on our hearts without even trying.<br><br>
+Today is your day, and I just want you to know how special you are.<br><br>
+I hope this year brings you endless happiness, beautiful memories, unexpected blessings, and every dream your heart quietly wishes for.<br><br>
+Your smile has a way of making ordinary moments feel unforgettable.<br><br>
+Happy Birthday, Laveenn. ❤️
+</p>
+</section>
+
+<script>
+const birthday = new Date("June 1, 2026 00:00:00").getTime();
+setInterval(()=>{
+const now = new Date().getTime();
+const distance = birthday - now;
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+document.getElementById("countdown").innerHTML = days+" Days • "+hours+" Hours • "+minutes+" Minutes";
+},1000);
+</script>
+</body>
+</html>
